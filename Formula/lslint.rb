@@ -33,10 +33,10 @@ class Lslint < Formula
     (testpath/"hello.lsl").write <<~LSL
       default
       {
-          state_entry()
-          {
-              llSay(0, "Hello");
-          }
+state_entry()
+{
+    llSay(0, "Hello");
+}
       }
     LSL
     system bin/"lslint", testpath/"hello.lsl"
