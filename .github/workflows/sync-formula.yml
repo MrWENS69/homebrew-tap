@@ -1,0 +1,53 @@
+name: Sync ai-infra-sec formula
+
+# Periodically checks the latest GitHub Release of MrWENS69/AI_INFRA_SECURITY
+# and updates Formula/ai-infra-sec.rb whenever a newer release ships an updated
+# formula asset. Uses only this repository's built-in GITHUB_TOKEN (no PAT).
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-formula
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync latest release formula
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch latest ai-infra-sec.rb release asset
+        id: fetch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=$(gh api repos/MrWENS69/AI_INFRA_SECURITY/releases/latest --jq '.tag_name')
+          url=$(gh api repos/MrWENS69/AI_INFRA_SECURITY/releases/latest \
+            --jq '.assets[] | select(.name == "ai-infra-sec.rb") | .browser_download_url')
+          if [ -z "$url" ]; then
+            echo "No ai-infra-sec.rb asset found on release $tag" >&2
+            exit 1
+          fi
+          curl -fsSL "$url" -o Formula/ai-infra-sec.rb
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if formula changed
+        env:
+          TAG: ${{ steps.fetch.outputs.tag }}
+        run: |
+          if git diff --quiet Formula/ai-infra-sec.rb; then
+            echo "Formula is already up to date ($TAG)."
+            exit 0
+          fi
+          git config user.name "Wens"
+          git config user.email "MrWENS69@users.noreply.github.com"
+          git add Formula/ai-infra-sec.rb
+          git commit -m "chore(formula): update ai-infra-sec to ${TAG}"
+          git push origin main
