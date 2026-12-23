@@ -1,4 +1,4 @@
-class Lslint < Formula
+class LslintLlm < Formula
   desc "Syntactic and semantic linter for Second Life LSL scripts"
   homepage "https://github.com/MrWENS69/DARK_LSL_AI_LLM"
   version "1.5.4"

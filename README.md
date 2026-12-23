@@ -17,11 +17,11 @@ brew install MrWENS69/tap/ai-infra-sec
 aisec doctor
 ```
 
-### `lslint`
+### `lslint-llm` (CLI command: `lslint`)
 
 Syntactic and semantic linter for Second Life LSL scripts ([MrWENS69/DARK_LSL_AI_LLM](https://github.com/MrWENS69/DARK_LSL_AI_LLM)).
 
 ```bash
-brew install MrWENS69/tap/lslint
+brew install MrWENS69/tap/lslint-llm
 lslint --version
 ```

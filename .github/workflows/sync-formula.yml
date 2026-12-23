@@ -35,7 +35,7 @@ jobs:
             echo "Checked ai-infra-sec ($tag)"
           fi
 
-      - name: Sync lslint.rb from MrWENS69/DARK_LSL_AI_LLM
+      - name: Sync lslint-llm.rb from MrWENS69/DARK_LSL_AI_LLM
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -55,8 +55,8 @@ jobs:
             echo "Missing expected archive checksums for $tag; skipping."
             exit 0
           fi
-          cat <<FORMULA > Formula/lslint.rb
-          class Lslint < Formula
+          cat <<FORMULA > Formula/lslint-llm.rb
+          class LslintLlm < Formula
             desc "Syntactic and semantic linter for Second Life LSL scripts"
             homepage "https://github.com/MrWENS69/DARK_LSL_AI_LLM"
             version "${ver}"
@@ -101,8 +101,8 @@ jobs:
             end
           end
           FORMULA
-          sed -i 's/^          //' Formula/lslint.rb
-          echo "Checked lslint ($tag)"
+          sed -i 's/^          //' Formula/lslint-llm.rb
+          echo "Checked lslint-llm ($tag)"
 
       - name: Commit and push if any formula changed
         run: |
