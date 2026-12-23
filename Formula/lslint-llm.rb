@@ -2,7 +2,7 @@ class LslintLlm < Formula
   desc "Syntactic and semantic linter for Second Life LSL scripts"
   homepage "https://github.com/MrWENS69/DARK_LSL_AI_LLM"
   version "1.5.4"
-  license "Unlicense"
+  license "Apache-2.0"
 
   on_macos do
     on_arm do
