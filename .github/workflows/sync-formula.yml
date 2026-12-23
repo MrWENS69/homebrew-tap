@@ -104,6 +104,32 @@ jobs:
           sed -i 's/^          //' Formula/lslint-llm.rb
           echo "Checked lslint-llm ($tag)"
 
+      - name: Sync sluaint-llm.rb from MrWENS69/DARK_SLUA_AI_LLM
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Every release of sluaint publishes its formula, written by .github/packaging.sh
+          # there: it is copied as it is. Releases are frequent, one follows each change of
+          # SLua by Linden Lab.
+          tag=$(gh api repos/MrWENS69/DARK_SLUA_AI_LLM/releases/latest --jq '.tag_name')
+          url=$(gh api repos/MrWENS69/DARK_SLUA_AI_LLM/releases/latest \
+            --jq '.assets[] | select(.name == "sluaint-llm.rb") | .browser_download_url')
+          if [ -z "$url" ]; then
+            echo "No sluaint-llm.rb on $tag; skipping."
+            exit 0
+          fi
+          curl -fsSL "$url" -o sluaint-llm.rb.new
+          # never commit an error page, or the formula of another version
+          if ! grep -q '^class SluaintLlm < Formula$' sluaint-llm.rb.new ||
+             ! grep -q "^  version \"${tag#v}\"$" sluaint-llm.rb.new ||
+             [ "$(grep -c '^      sha256 "[0-9a-f]\{64\}"$' sluaint-llm.rb.new)" != 4 ]; then
+            echo "The file published with $tag does not look like the formula; skipping."
+            rm -f sluaint-llm.rb.new
+            exit 0
+          fi
+          mv sluaint-llm.rb.new Formula/sluaint-llm.rb
+          echo "Checked sluaint-llm ($tag)"
+
       - name: Commit and push if any formula changed
         run: |
           if git diff --quiet Formula/; then
