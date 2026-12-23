@@ -1,18 +1,27 @@
-# Homebrew Tap (`MrWENS69/homebrew-tap`)
+# MrWENS69 Homebrew Tap
 
-Homebrew formulae for tools published by [MrWENS69](https://github.com/MrWENS69).
+Homebrew formulas for tools published by [MrWENS69](https://github.com/MrWENS69).
 
-## Install `ai-infra-sec` (`aisec`)
-
-```bash
-brew install MrWENS69/tap/ai-infra-sec
-```
-
-Or tap first:
+## Install
 
 ```bash
 brew tap MrWENS69/tap
-brew install ai-infra-sec
 ```
 
-See [MrWENS69/AI_INFRA_SECURITY](https://github.com/MrWENS69/AI_INFRA_SECURITY) for full documentation.
+### `ai-infra-sec` (CLI command: `aisec`)
+
+Self-hosted security platform for cloud, Kubernetes, servers, and AI systems ([MrWENS69/AI_INFRA_SECURITY](https://github.com/MrWENS69/AI_INFRA_SECURITY)).
+
+```bash
+brew install MrWENS69/tap/ai-infra-sec
+aisec doctor
+```
+
+### `lslint`
+
+Syntactic and semantic linter for Second Life LSL scripts ([MrWENS69/DARK_LSL_AI_LLM](https://github.com/MrWENS69/DARK_LSL_AI_LLM)).
+
+```bash
+brew install MrWENS69/tap/lslint
+lslint --version
+```

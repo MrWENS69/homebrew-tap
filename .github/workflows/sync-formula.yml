@@ -1,8 +1,8 @@
-name: Sync ai-infra-sec formula
+name: Sync formulas
 
-# Periodically checks the latest GitHub Release of MrWENS69/AI_INFRA_SECURITY
-# and updates Formula/ai-infra-sec.rb whenever a newer release ships an updated
-# formula asset. Uses only this repository's built-in GITHUB_TOKEN (no PAT).
+# Periodically checks the latest GitHub Releases of upstream repositories and
+# updates Formula/*.rb whenever a newer release ships. Uses only this
+# repository's built-in GITHUB_TOKEN (no PAT).
 
 on:
   schedule:
@@ -18,36 +18,100 @@ permissions:
 
 jobs:
   sync:
-    name: Sync latest release formula
+    name: Sync latest release formulas
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Fetch latest ai-infra-sec.rb release asset
-        id: fetch
+      - name: Sync ai-infra-sec.rb from MrWENS69/AI_INFRA_SECURITY
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag=$(gh api repos/MrWENS69/AI_INFRA_SECURITY/releases/latest --jq '.tag_name')
           url=$(gh api repos/MrWENS69/AI_INFRA_SECURITY/releases/latest \
             --jq '.assets[] | select(.name == "ai-infra-sec.rb") | .browser_download_url')
-          if [ -z "$url" ]; then
-            echo "No ai-infra-sec.rb asset found on release $tag" >&2
-            exit 1
+          if [ -n "$url" ]; then
+            curl -fsSL "$url" -o Formula/ai-infra-sec.rb
+            echo "Checked ai-infra-sec ($tag)"
           fi
-          curl -fsSL "$url" -o Formula/ai-infra-sec.rb
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Commit and push if formula changed
+      - name: Sync lslint.rb from MrWENS69/DARK_LSL_AI_LLM
         env:
-          TAG: ${{ steps.fetch.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet Formula/ai-infra-sec.rb; then
-            echo "Formula is already up to date ($TAG)."
+          tag=$(gh api repos/MrWENS69/DARK_LSL_AI_LLM/releases/latest --jq '.tag_name')
+          ver="${tag#v}"
+          sums_url=$(gh api repos/MrWENS69/DARK_LSL_AI_LLM/releases/latest \
+            --jq '.assets[] | select(.name == "SHA256SUMS.txt") | .browser_download_url')
+          if [ -z "$sums_url" ]; then
+            echo "No SHA256SUMS.txt on $tag; skipping."
+            exit 0
+          fi
+          sums=$(curl -fsSL "$sums_url")
+          sha_mac_arm=$(printf '%s\n' "$sums" | awk -v f="lslint_${tag}_macos-arm64.zip" '$2==f{print $1}')
+          sha_mac_x64=$(printf '%s\n' "$sums" | awk -v f="lslint_${tag}_macos-x64.zip" '$2==f{print $1}')
+          sha_linux=$(printf '%s\n' "$sums" | awk -v f="lslint_${tag}_linux64.zip" '$2==f{print $1}')
+          if [ -z "$sha_mac_arm" ] || [ -z "$sha_mac_x64" ] || [ -z "$sha_linux" ]; then
+            echo "Missing expected archive checksums for $tag; skipping."
+            exit 0
+          fi
+          cat <<FORMULA > Formula/lslint.rb
+          class Lslint < Formula
+            desc "Syntactic and semantic linter for Second Life LSL scripts"
+            homepage "https://github.com/MrWENS69/DARK_LSL_AI_LLM"
+            version "${ver}"
+            license "Unlicense"
+
+            on_macos do
+              on_arm do
+                url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/${tag}/lslint_${tag}_macos-arm64.zip"
+                sha256 "${sha_mac_arm}"
+              end
+
+              on_intel do
+                url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/${tag}/lslint_${tag}_macos-x64.zip"
+                sha256 "${sha_mac_x64}"
+              end
+            end
+
+            on_linux do
+              on_intel do
+                url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/${tag}/lslint_${tag}_linux64.zip"
+                sha256 "${sha_linux}"
+              end
+            end
+
+            def install
+              bin.install "lslint"
+              pkgshare.install "lslcheck.py", "builtins_version.txt"
+              doc.install "NOTICE.md"
+            end
+
+            test do
+              (testpath/"hello.lsl").write <<~LSL
+                default
+                {
+                    state_entry()
+                    {
+                        llSay(0, "Hello");
+                    }
+                }
+              LSL
+              system bin/"lslint", testpath/"hello.lsl"
+            end
+          end
+          FORMULA
+          sed -i 's/^          //' Formula/lslint.rb
+          echo "Checked lslint ($tag)"
+
+      - name: Commit and push if any formula changed
+        run: |
+          if git diff --quiet Formula/; then
+            echo "All formulas are already up to date."
             exit 0
           fi
           git config user.name "Wens"
           git config user.email "MrWENS69@users.noreply.github.com"
-          git add Formula/ai-infra-sec.rb
-          git commit -m "chore(formula): update ai-infra-sec to ${TAG}"
+          git add Formula/
+          git commit -m "chore(formula): sync formulas from latest upstream releases"
           git push origin main
