@@ -1,25 +1,25 @@
 class LslintLlm < Formula
   desc "Syntactic and semantic linter for Second Life LSL scripts"
   homepage "https://github.com/MrWENS69/DARK_LSL_AI_LLM"
-  version "1.5.4"
+  version "1.6.0"
   license "Unlicense"
 
   on_macos do
     on_arm do
-      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.5.4/lslint_v1.5.4_macos-arm64.zip"
-      sha256 "bfb1de519801f4885a12b37028748f2384e1c7ac4deabd5f339ca6e9d31eb8cc"
+      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.6.0/lslint_v1.6.0_macos-arm64.zip"
+      sha256 "060f60c885275a7ffe2abc42d3c0f26578c08fe76f0714e4ab4bb1aba4501b3e"
     end
 
     on_intel do
-      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.5.4/lslint_v1.5.4_macos-x64.zip"
-      sha256 "2833f1c75ae8295738a32ab173a6e45d0614219e6f9e3f04f8b639091f8534b4"
+      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.6.0/lslint_v1.6.0_macos-x64.zip"
+      sha256 "ebbf4f31507ba89805aa6d256be9c44ef382352264e8bc7c8b5ba8065af95184"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.5.4/lslint_v1.5.4_linux64.zip"
-      sha256 "2291cc901453e3af46281e79e4f76c618cc95382b1e6271944ae3b7f49b579bc"
+      url "https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases/download/v1.6.0/lslint_v1.6.0_linux64.zip"
+      sha256 "3fc58c54e7f35af918ccd609a59c89b096b47bc5e58f299701273fb607e55d56"
     end
   end
 
