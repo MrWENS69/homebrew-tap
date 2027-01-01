@@ -1,30 +1,30 @@
 class SluaintLlm < Formula
   desc "Linter for Second Life SLua scripts, built on Linden Lab's SLua front end"
   homepage "https://github.com/MrWENS69/DARK_SLUA_AI_LLM"
-  version "0.4.5"
+  version "0.4.7"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.5/sluaint_v0.4.5_macos-arm64.zip"
-      sha256 "1ea963edff9070384fa1d40b2d3a52b28d04812e0a664f944c231fadd4af121c"
+      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.7/sluaint_v0.4.7_macos-arm64.zip"
+      sha256 "9440d52e82c04261078034cb1ff1842dc75e4fe8471705fee8798467ff7bc7ff"
     end
 
     on_intel do
-      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.5/sluaint_v0.4.5_macos-x64.zip"
-      sha256 "2fef6384509bbf830cd5c3424d615888b2849f544e8614e1b74f487c06c41b4b"
+      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.7/sluaint_v0.4.7_macos-x64.zip"
+      sha256 "1bfa2859f12d2e8f8aae5f14bdcb1912c33071cb097fb8fb3b1f07d69d561d62"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.5/sluaint_v0.4.5_linux-arm64.zip"
-      sha256 "dba3801f3beb8fa9d9828452d2648c6353509550fa0978e814a9bb150098699e"
+      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.7/sluaint_v0.4.7_linux-arm64.zip"
+      sha256 "74f20194084b254a880233fd13a57ce104b3f926b20fe771962790d809177238"
     end
 
     on_intel do
-      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.5/sluaint_v0.4.5_linux64.zip"
-      sha256 "c1b261de68e6bb125f752ba64a969379ef5ff56be3a62e950ab5f11c8b46df5c"
+      url "https://github.com/MrWENS69/DARK_SLUA_AI_LLM/releases/download/v0.4.7/sluaint_v0.4.7_linux64.zip"
+      sha256 "a32635c3fab7626bd8b6104bd51d0da47bdab23df60026773418f4585ff2aad8"
     end
   end
 
